@@ -1,0 +1,254 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161616">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vinyl">
+  <title>Vinylsammlung</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Vinylsammlung</h1>
+      <p id="collection-summary">0 Platten</p>
+    </div>
+    <button id="add-button" class="icon-button" aria-label="Platte hinzufügen">＋</button>
+  </header>
+
+  <main>
+    <section class="controls">
+      <input id="search-input" type="search" placeholder="Künstler, Album oder Label suchen">
+      <select id="sort-select" aria-label="Sortierung">
+        <option value="artist">Künstler A–Z</option>
+        <option value="title">Album A–Z</option>
+        <option value="newest">Zuletzt hinzugefügt</option>
+        <option value="value">Marktwert absteigend</option>
+      </select>
+    </section>
+
+    <section id="statistics" class="statistics">
+      <article>
+        <span>Investiert</span>
+        <strong id="total-invested">0,00 €</strong>
+      </article>
+      <article>
+        <span>Marktwert</span>
+        <strong id="total-value">0,00 €</strong>
+      </article>
+      <article>
+        <span>Wertentwicklung</span>
+        <strong id="total-difference">0,00 €</strong>
+      </article>
+    </section>
+
+    <section id="record-list" class="record-list"></section>
+
+    <section id="empty-state" class="empty-state">
+      <div class="record-icon">◉</div>
+      <h2>Deine Sammlung ist leer</h2>
+      <p>Füge deine erste Schallplatte hinzu.</p>
+      <button id="empty-add-button" class="primary-button">Platte hinzufügen</button>
+    </section>
+  </main>
+
+  <footer>
+    <button id="export-button" class="secondary-button">CSV exportieren</button>
+    <label class="secondary-button file-button">
+      CSV importieren
+      <input id="import-input" type="file" accept=".csv,text/csv">
+    </label>
+    <button id="backup-button" class="secondary-button">Backup sichern</button>
+    <label class="secondary-button file-button">
+      Backup laden
+      <input id="backup-input" type="file" accept=".json,application/json">
+    </label>
+  </footer>
+
+  <dialog id="record-dialog">
+    <form id="record-form">
+      <div class="dialog-header">
+        <h2 id="dialog-title">Platte hinzufügen</h2>
+        <button type="button" id="close-dialog-button" class="icon-button" aria-label="Schließen">×</button>
+      </div>
+
+      <input id="record-id" type="hidden">
+
+      <fieldset>
+        <legend>Album</legend>
+
+        <label>
+          Künstler *
+          <input id="artist" type="text" required autocomplete="off">
+        </label>
+
+        <label>
+          Albumtitel *
+          <input id="title" type="text" required autocomplete="off">
+        </label>
+
+        <div class="two-columns">
+          <label>
+            Originaljahr
+            <input id="release-year" type="number" min="1900" max="2100" inputmode="numeric">
+          </label>
+
+          <label>
+            Genre
+            <input id="genre" type="text" placeholder="z. B. Jazz, Rock">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pressung</legend>
+
+        <div class="two-columns">
+          <label>
+            Pressjahr
+            <input id="pressing-year" type="number" min="1900" max="2100" inputmode="numeric">
+          </label>
+
+          <label>
+            Land
+            <input id="country" type="text" placeholder="z. B. Deutschland">
+          </label>
+        </div>
+
+        <div class="two-columns">
+          <label>
+            Label
+            <input id="label" type="text">
+          </label>
+
+          <label>
+            Katalognummer
+            <input id="catalog-number" type="text">
+          </label>
+        </div>
+
+        <div class="two-columns">
+          <label>
+            Format
+            <select id="format">
+              <option>LP</option>
+              <option>2 × LP</option>
+              <option>3 × LP</option>
+              <option>4 × LP</option>
+              <option>7"</option>
+              <option>10"</option>
+              <option>12"</option>
+              <option>Box Set</option>
+            </select>
+          </label>
+
+          <label>
+            Farbe
+            <input id="color" type="text" value="Schwarz">
+          </label>
+        </div>
+
+        <label>
+          Discogs-Release-ID
+          <input id="discogs-id" type="text" inputmode="numeric">
+        </label>
+
+        <div class="checkbox-row">
+          <label><input id="limited-edition" type="checkbox"> Limitierte Edition</label>
+          <label><input id="audiophile-edition" type="checkbox"> Audiophile Edition</label>
+          <label><input id="reissue" type="checkbox"> Neuauflage</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dein Exemplar</legend>
+
+        <div class="two-columns">
+          <label>
+            Vinylzustand *
+            <select id="vinyl-condition" required>
+              <option>M</option>
+              <option selected>NM</option>
+              <option>VG+</option>
+              <option>VG</option>
+              <option>G+</option>
+              <option>G</option>
+              <option>F</option>
+              <option>P</option>
+            </select>
+          </label>
+
+          <label>
+            Coverzustand *
+            <select id="sleeve-condition" required>
+              <option>M</option>
+              <option selected>NM</option>
+              <option>VG+</option>
+              <option>VG</option>
+              <option>G+</option>
+              <option>G</option>
+              <option>F</option>
+              <option>P</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Coverfoto
+          <input id="cover-image" type="file" accept="image/*" capture="environment">
+        </label>
+
+        <div id="image-preview-wrapper" class="image-preview-wrapper hidden">
+          <img id="image-preview" alt="Vorschau des Covers">
+          <button type="button" id="remove-image-button" class="danger-link">Foto entfernen</button>
+        </div>
+
+        <div class="two-columns">
+          <label>
+            Kaufdatum
+            <input id="purchase-date" type="date">
+          </label>
+
+          <label>
+            Kaufpreis €
+            <input id="purchase-price" type="number" min="0" step="0.01" inputmode="decimal">
+          </label>
+        </div>
+
+        <div class="two-columns">
+          <label>
+            Marktwert €
+            <input id="market-value" type="number" min="0" step="0.01" inputmode="decimal">
+          </label>
+
+          <label>
+            Lagerort
+            <input id="storage-location" type="text" placeholder="z. B. Regal A, Fach 3">
+          </label>
+        </div>
+
+        <label>
+          Händler / Bezugsquelle
+          <input id="retailer" type="text">
+        </label>
+
+        <label>
+          Notizen
+          <textarea id="notes" rows="4" placeholder="Matrix, Besonderheiten, Klangnotizen ..."></textarea>
+        </label>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="button" id="delete-button" class="danger-button hidden">Löschen</button>
+        <button type="submit" class="primary-button">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
